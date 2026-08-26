@@ -36,7 +36,7 @@ Download [`comparison-research.skill`](comparison-research.skill) and add it thr
 **Option B — clone it**
 
 ```bash
-git clone https://github.com/<your-username>/comparison-research.git
+git clone https://github.com/delharp231/comparison-research.git
 ```
 
 Then move the folder into your skills directory.
