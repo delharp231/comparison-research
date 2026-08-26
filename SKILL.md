@@ -12,9 +12,38 @@ Take a comparison decision, do the research properly, and hand back a brief a se
 
 The output always assumes a **second reader**: a spouse, a manager, a co-founder, a client. Someone who wasn't in the research and has to sign off. That shapes everything below.
 
+## Preflight: check dependencies
+
+Before stage one, check the available skills list for `grill-me` and `fact-checker`.
+
+If either is missing, flag it **once**, before doing anything else, then continue with the fallback. Never block the work on a missing dependency, and never raise it again in the same session.
+
+Use this format, listing only what's actually absent:
+
+```
+⚠ Missing companion skills
+
+This skill delegates two stages:
+  • grill-me — the constraint interview → falling back to a built-in interview
+  • fact-checker — claim verification → falling back to a self-review pass
+
+Install grill-me: https://github.com/mattpocock/skills
+Proceeding without them. The brief will be less rigorous.
+```
+
+**Fallbacks, when a dependency is absent:**
+
+| Missing | Fall back to |
+| --- | --- |
+| `grill-me` | Run the constraint interview inline using the stage-one rules below. Same discipline: constraints before candidates, three questions per round maximum. |
+| `fact-checker` | Self-review pass before render — re-read every number in the draft and confirm each traces to a search result from this session. Cut anything that doesn't. |
+| `frontend-design` | Work from `references/artifact-skeleton.md` alone and derive palette and type from the subject's own world. |
+
+The fallbacks produce a weaker brief, not a broken one. Say so plainly in the flag rather than pretending parity.
+
 ## The pipeline
 
-Six stages, in order. Don't skip stage one.
+Six stages, in order. Run the preflight check first, then don't skip stage one.
 
 1. **Grill** — constraints before candidates. Invoke the `grill-me` skill.
 2. **Field** — build the candidate set wide, then narrow it silently.
@@ -114,11 +143,13 @@ End on questions, never on a summary. The reader's job is to answer, not to admi
 
 ## Pairs with
 
-- `grill-me` — the constraint interview at stage one (required)
-- `fact-checker` — claim verification at stage four (required)
+- `grill-me` — the constraint interview at stage one (delegated to; falls back if absent)
+- `fact-checker` — claim verification at stage four (delegated to; falls back if absent)
 - `frontend-design` — the fresh visual direction at stage six
 - `six-rules` — run over the brief's prose if it reads thick
 - `handoff` — when the decision spans sessions
+
+The first three are checked at preflight. The last two are optional and never flagged.
 
 ## License
 

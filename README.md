@@ -55,14 +55,16 @@ It will interview you before researching. That's deliberate — constraints firs
 
 ## Companion skills
 
-Two stages delegate to other skills. The pipeline works without them but is weaker:
+Two stages delegate to other skills. **The skill checks for these on load and tells you if they're missing** — it won't fail silently, and it won't block you either. It falls back and says so.
 
-| Stage | Skill | Purpose |
-| --- | --- | --- |
-| 1 — Grill | [`grill-me`](https://github.com/mattpocock/skills) | The constraint interview |
-| 4 — Verify | `fact-checker` | Claim verification before render |
+| Stage | Skill | Purpose | If missing |
+| --- | --- | --- | --- |
+| 1 — Grill | [`grill-me`](https://github.com/mattpocock/skills) | The constraint interview | Built-in inline interview |
+| 4 — Verify | `fact-checker` | Claim verification before render | Self-review pass over every number |
 
-Stage 6 also reads Anthropic's built-in `frontend-design` skill for visual direction.
+Stage 6 also reads Anthropic's built-in `frontend-design` skill for visual direction, and falls back to the bundled artifact skeleton if it isn't there.
+
+The fallbacks produce a weaker brief, not a broken one. Installing `grill-me` in particular makes a real difference — the constraint interview is what stops the research from being generic.
 
 ## Structure
 
