@@ -31,7 +31,7 @@ The test: a reader should be able to reach the *opposite* conclusion using the d
 
 **Option A — install the package**
 
-Download [`comparison-research.skill`](comparison-research.skill) and add it through your Claude skills settings.
+Download [`comparison-research.skill`](https://raw.githubusercontent.com/delharp231/comparison-research/main/comparison-research.skill) and add it through your Claude skills settings.
 
 **Option B — clone it**
 
